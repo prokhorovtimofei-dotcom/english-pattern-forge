@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Pattern Forge · 28 Рамок Речи и Все Задания Курса</title>
+<style>
+  :root {
+    --g0: #0C0C0D;
+    --g1: #141416;
+    --g2: #1B1B1E;
+    --g3: #242428;
+    --g4: #2E2E33;
+    --t1: #FFFFFF;
+    --t2: #ECECEF;
+    --t3: #B8B8C2;
+    --acc: #818CF8;
+    --emerald: #10B981;
+    --amber: #F59E0B;
+    --sky: #38BDF8;
+    --rose: #FB7185;
+    --border: rgba(255,255,255,0.12);
+  }
+  html.light {
+    --g0: #F4F5F8;
+    --g1: #FFFFFF;
+    --g2: #EEEEF3;
+    --g3: #E3E4EC;
+    --g4: #D6D8E4;
+    --t1: #111216;
+    --t2: #262730;
+    --t3: #5A5C6C;
+    --acc: #4F46E5;
+    --emerald: #059669;
+    --amber: #D97706;
+    --sky: #0284C7;
+    --rose: #E11D48;
+    --border: rgba(0,0,0,0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--g0); color: var(--t1);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 18px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 15px 24px;
+    background: var(--g1);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    min-height: 46px; padding: 9px 16px; border-radius: 13px; border: 1.5px solid var(--border);
+    background: linear-gradient(180deg, var(--g3), var(--g2));
+    color: var(--t1); font-size: 16px; font-weight: 700; cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 5px 15px rgba(0,0,0,.2);
+    transition: all .18s ease;
+  }
+  .btn:hover { border-color: var(--acc); }
+  .btn.active {
+    border-color: var(--acc);
+    background: linear-gradient(135deg, rgba(129,140,248,.24), var(--g2));
+    box-shadow: inset 0 0 0 1px var(--acc), 0 0 18px rgba(129,140,248,.28);
+  }
+  .cta {
+    min-height: 48px; padding: 10px 22px; border-radius: 13px; border: 0;
+    font-size: 17px; font-weight: 800; color: #fff; cursor: pointer;
+    background: linear-gradient(110deg, #6366F1 0%, #8B5CF6 50%, #10B981 100%);
+    background-size: 220% 100%; animation: flow 4s ease infinite;
+    box-shadow: 0 0 22px rgba(99,102,241,.35);
+  }
+  @keyframes flow { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 24px 22px 70px; }
+  .card {
+    background: var(--g1); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.24);
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .card.flash { border-color: var(--emerald); box-shadow: 0 0 32px rgba(16,185,129,.42); }
+  .rules-bar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;
+    margin-bottom: 20px;
+  }
+  .rule-chip {
+    background: var(--g1); border: 1px solid var(--border); border-left: 4px solid var(--amber);
+    padding: 12px 15px; border-radius: 12px; font-size: 16px;
+  }
+  .sent-en { font-size: 22px; font-weight: 800; line-height: 1.5; margin-bottom: 6px; }
+  .sent-ru { font-size: 18px; color: var(--t2); margin-bottom: 10px; }
+  .pos-note {
+    font-size: 16px; color: var(--t3); background: var(--g2);
+    padding: 13px 16px; border-radius: 12px; border-left: 4px solid var(--acc);
+    line-height: 1.55;
+  }
+  .pos-note strong, .pos-note b { color: var(--t1); }
+  .star-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 8px;
+    background: rgba(245,158,11,.22); color: var(--amber); font-size: 14px; font-weight: 800;
+  }
+  textarea.big-in {
+    width: 100%; background: var(--g0); color: var(--t1);
+    border: 2px solid var(--border); border-radius: 14px;
+    padding: 15px 17px; font-size: 19px; font-family: inherit; outline: none;
+  }
+  textarea.big-in:focus { border-color: var(--acc); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 10px; background: var(--g2); font-size: 15px; font-weight: 700; }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <span>English Pattern Forge · 28 Рамок</span>
+    <span class="pill" id="xp-pill">Серия: 0 · 0 XP</span>
+  </div>
+  <div class="nav">
+    <button class="btn active" id="b0" onclick="showTab(0)">1. 28 Рамок (8 функций)</button>
+    <button class="btn" id="b1" onclick="showTab(1)">2. Словарь (стр. 213-216 + диктанты)</button>
+    <button class="btn" id="b2" onclick="showTab(2)">3. Жалоба А / Ответ Б / Темы</button>
+    <button class="btn" id="b3" onclick="showTab(3)">4. Практика RU -> EN</button>
+    <button class="btn" onclick="toggleTheme()">Тема</button>
+    <button class="btn" onclick="exportProgress()">JSON</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="rules-bar">
+    <div class="rule-chip"><b>Правило 1 (Глагольное ядро):</b> на Позиции 2 всегда стоит живой глагол: <code>is/are/was/were</code> или <code>V / V-s</code>.</div>
+    <div class="rule-chip"><b>Правило 2 (Вопрос):</b> вспомогательный глагол (<code>Do/Does/Did/Could/Have</code>) всегда стоит первым перед подлежащим.</div>
+    <div class="rule-chip"><b>Правило 3 (Фильтр):</b> вплотную после существительного ставим <code>that / which / who</code>, но никогда не <code>what</code>.</div>
+  </div>
+
+  <!-- TAB 0: 28 FRAMES -->
+  <div id="tab0">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="fn-buttons"></div>
+    <div id="frames-list"></div>
+  </div>
+
+  <!-- TAB 1: VOCABULARY -->
+  <div id="tab1" style="display:none;">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;" id="unit-filter"></div>
+    <div class="card" id="word-card"></div>
+  </div>
+
+  <!-- TAB 2: TOPICS (PART A, PART B, MEETINGS, SMILEYS, NETIQUETTE) -->
+  <div id="tab2" style="display:none;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="topic-buttons"></div>
+    <div id="topic-list"></div>
+  </div>
+
+  <!-- TAB 3: RU -> EN DRILL -->
+  <div id="tab3" style="display:none;">
+    <div class="card" id="drill-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <span class="pill" id="dr-tag">Практика рамок и позиций</span>
+        <span class="pill" id="dr-idx">1 / 8</span>
+      </div>
+      <div style="font-size:16px;color:var(--t3);margin-bottom:6px;">Ситуация по-русски (напиши свою гипотезу по-английски и проверь):</div>
+      <div id="dr-ru" style="font-size:22px;font-weight:800;margin-bottom:10px;"></div>
+      <div id="dr-hints" style="font-size:16px;color:var(--emerald);font-weight:700;margin-bottom:14px;"></div>
+      <textarea id="dr-in" rows="2" class="big-in" placeholder="Напиши фразу по-английски..."></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        <button class="cta" onclick="checkDrill()">Проверить по 3 правилам (+35 XP)</button>
+        <button class="btn" onclick="prevDrill()">Назад</button>
+        <button class="btn" onclick="nextDrill()">Следующая ситуация</button>
+      </div>
+      <div id="dr-out" style="display:none;margin-top:18px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const FRAMES_8 = [
+  {
+    fn: "А. Описать (5)",
+    list: [
+      { star:true, frame:"I'm working on [X].", ex:"I'm working on a business presentation right now.", ru:"Я сейчас работаю над деловой презентацией.", pos:"(Позиции: [Поз. 1 Кто] <b>I</b> + [Поз. 2 Глагольное ядро процесса] <b>'m working</b> + [Предлог цели] <b>on</b> + [Поз. 3 Объект] <b>a business presentation</b> + [Время] <b>right now</b>)." },
+      { star:true, frame:"There is / There are [X] [где].", ex:"There are twenty staff members in the meeting room.", ru:"В переговорной комнате находятся двадцать сотрудников.", pos:"(Позиции: [Формальный старт локации] <b>There</b> + [Поз. 2 Глагольное ядро мн. ч.] <b>are</b> + [Поз. 3 Новый объект] <b>twenty staff members</b> + [Где] <b>in the meeting room</b>)." },
+      { star:false, frame:"It's [adj] because [Y].", ex:"It's urgent because our tournament starts next week.", ru:"Это срочно, потому что наш турнир начинается на следующей неделе.", pos:"(Позиции: [Поз. 1] <b>It</b> + [Поз. 2 Связка] <b>'s</b> + [Поз. 3 Признак] <b>urgent</b> + [Шарнир причины] <b>because</b> + [Новая основа: Поз. 1 + Поз. 2 V-s] <b>our tournament starts next week</b>)." },
+      { star:false, frame:"Basically, it [V-s].", ex:"Basically, it clarifies emotions in short text chats.", ru:"По сути, это проясняет эмоции в коротких текстовых чатах.", pos:"(Позиции: [Вводное слово] <b>Basically,</b> + [Поз. 1 ед. ч.] <b>it</b> + [Поз. 2 Глагол с обязательным -s] <b>clarifies</b> + [Поз. 3] <b>emotions in short text chats</b>)." },
+      { star:false, frame:"The main idea is that [Y].", ex:"The main idea is that we set a time limit to stay on track.", ru:"Главная идея в том, что мы ставим регламент, чтобы не сбиваться с курса.", pos:"(Позиции: [Поз. 1] <b>The main idea</b> + [Поз. 2 Связка] <b>is</b> + [Скобка факта] <b>that</b> + [Внутренняя основа] <b>we set a time limit to stay on track</b>)." }
+    ]
+  },
+  {
+    fn: "Б. Спросить (4)",
+    list: [
+      { star:true, frame:"Do / Does / Did you [V]?", ex:"Did you receive my covering letter via email?", ru:"Вы получили моё сопроводительное письмо по электронной почте?", pos:"(Позиции по Правилу 2: [Вспомогательный глагол прошлого строго первым] <b>Did</b> + [Поз. 1] <b>you</b> + [Поз. 2 Чистый глагол без -ed] <b>receive</b> + [Поз. 3] <b>my covering letter via email?</b>)." },
+      { star:true, frame:"What do you think about [X]?", ex:"What do you think about emojis in work chats?", ru:"Что вы думаете о смайликах в рабочих чатах?", pos:"(Позиции: [Вопрос] <b>What</b> + [Вспомогательный глагол] <b>do</b> + [Поз. 1] <b>you</b> + [Поз. 2] <b>think</b> + [Предлог темы] <b>about</b> + [Объект] <b>emojis in work chats?</b>)." },
+      { star:false, frame:"How / Why do you [V]?", ex:"How do you allocate time during a meeting?", ru:"Как вы распределяете время во время собрания?", pos:"(Позиции: [Вопрос] <b>How</b> + [Вспомогательный глагол] <b>do</b> + [Поз. 1] <b>you</b> + [Поз. 2 Чистый глагол] <b>allocate</b> + [Поз. 3] <b>time during a meeting?</b>)." },
+      { star:false, frame:"Have you ever [V3]?", ex:"Have you ever written a formal letter of complaint?", ru:"Вы когда-нибудь писали официальное письмо-жалобу?", pos:"(Позиции: [Вспомогательный глагол опыта первым] <b>Have</b> + [Поз. 1] <b>you</b> + [Маркер опыта] <b>ever</b> + [Поз. 2 Третья форма V3] <b>written</b> + [Поз. 3] <b>a formal letter of complaint?</b>)." }
+    ]
+  },
+  {
+    fn: "В. Уточнить (3)",
+    list: [
+      { star:true, frame:"Sorry, could you say that again?", ex:"Sorry, could you say that phone number again?", ru:"Извините, не могли бы вы повторить этот номер телефона ещё раз?", pos:"(Позиции: [Сигнал паузы] <b>Sorry,</b> + [Модальный глагол первым] <b>could</b> + [Поз. 1] <b>you</b> + [Поз. 2] <b>say</b> + [Поз. 3] <b>that phone number</b> + <b>again?</b>)." },
+      { star:true, frame:"What do you mean by [X]?", ex:"What do you mean by a tie vote?", ru:"Что вы имеете в виду под равенством голосов?", pos:"(Позиции: [Вопрос] <b>What</b> + [Вспомогательный глагол] <b>do</b> + [Поз. 1] <b>you</b> + [Поз. 2] <b>mean</b> + [Предлог] <b>by</b> + [Термин] <b>a tie vote?</b>)." },
+      { star:false, frame:"So you mean that [Y]?", ex:"So you mean that twenty pages were illegible?", ru:"То есть вы имеете в виду, что двадцать страниц были неразборчивыми?", pos:"(Позиции: [Мост] <b>So</b> + [Поз. 1 + Поз. 2] <b>you mean</b> + [Скобка факта] <b>that</b> + [Внутренняя основа со связкой were] <b>twenty pages were illegible?</b>)." }
+    ]
+  },
+  {
+    fn: "Г. Мнение (3)",
+    list: [
+      { star:true, frame:"I think [Y], because [Z].", ex:"I think smileys are not acceptable here, because this is a formal letter.", ru:"Я думаю, смайлики здесь неприемлемы, потому что это официальное письмо.", pos:"(Позиции: [Рамка] <b>I think</b> + [Основа тезиса со связкой are] <b>smileys are not acceptable here</b> + [Шарнир причины] <b>, because</b> + [Основа причины со связкой is] <b>this is a formal letter</b>)." },
+      { star:false, frame:"In my opinion, [Y].", ex:"In my opinion, the chairperson is in charge of the time limit.", ru:"По моему мнению, председатель отвечает за регламент времени.", pos:"(Позиции: [Вводная группа] <b>In my opinion,</b> + [Поз. 1] <b>the chairperson</b> + [Поз. 2 Связка] <b>is</b> + [Поз. 3 Статус] <b>in charge of the time limit</b>)." },
+      { star:false, frame:"The problem is that [Y].", ex:"The problem is that short emails do not contain voice tone.", ru:"Проблема в том, что короткие письма не содержат тона голоса.", pos:"(Позиции: [Поз. 1 + Поз. 2 + that] <b>The problem is that</b> + [Поз. 1] <b>short emails</b> + [Поз. 2] <b>do not contain</b> + [Поз. 3] <b>voice tone</b>)." }
+    ]
+  },
+  {
+    fn: "Д. Согласие и спор (3)",
+    list: [
+      { star:false, frame:"I agree, and [Y].", ex:"I agree, and we should put this motion to the vote.", ru:"Я согласен, и нам стоит поставить это предложение на голосование.", pos:"(Позиции: [Поз. 1 + Поз. 2: agree уже глагол, без am!] <b>I agree,</b> + <b>and</b> + [Новая основа] <b>we should put this motion to the vote</b>)." },
+      { star:true, frame:"I see your point, but [Y].", ex:"I see your point, but ALL CAPS looks like shouting.", ru:"Я понимаю вашу мысль, но текст КАПСОМ выглядит как крик.", pos:"(Позиции: [Признание собеседника] <b>I see your point,</b> + [Шарнир спора] <b>but</b> + [Поз. 1 ед. ч. + Поз. 2 V-s] <b>ALL CAPS looks like shouting</b>)." },
+      { star:false, frame:"I'm not sure that [Y].", ex:"I'm not sure that everyone received the attachment.", ru:"Я не уверен, что все получили вложенный файл.", pos:"(Позиции: [Поз. 1 + Поз. 2 + Поз. 3] <b>I'm not sure</b> + [Скобка факта] <b>that</b> + [Внутренняя основа] <b>everyone received the attachment</b>)." }
+    ]
+  },
+  {
+    fn: "Е. Связки (4)",
+    list: [
+      { star:false, frame:"[факт], so [Y].", ex:"This item is urgent, so I request a prompt replacement.", ru:"Эта вещь нужна срочно, поэтому я запрашиваю быструю замену.", pos:"(Позиции: [Основа причины] <b>This item is urgent</b> + [Шарнир следствия] <b>, so</b> + [Основа результата] <b>I request a prompt replacement</b>)." },
+      { star:false, frame:"For example, [Y].", ex:"For example, in a private vote staff members use ballots.", ru:"Например, при закрытом голосовании сотрудники используют бюллетени.", pos:"(Позиции: [Маркер примера] <b>For example,</b> + [Где] <b>in a private vote</b> + [Поз. 1 + Поз. 2 + Поз. 3] <b>staff members use ballots</b>)." },
+      { star:false, frame:"First... Then... Finally...", ex:"First, we call the roll. Then we discuss motions. Finally, we check off all items.", ru:"Сначала мы делаем перекличку. Затем обсуждаем предложения. Наконец, отмечаем все пункты.", pos:"(Позиции: маркеры порядка <b>First / Then / Finally</b> стоят перед подлежащим <b>we</b> в каждом шаге)." },
+      { star:false, frame:"That's why [Y].", ex:"That's why we enclose a discount voucher to maintain goodwill.", ru:"Вот почему мы вкладываем скидочный ваучер, чтобы сохранить доброе расположение.", pos:"(Позиции: [Мост вывода] <b>That's why</b> + [Прямой порядок: Поз. 1 + Поз. 2 + Поз. 3] <b>we enclose a discount voucher to maintain goodwill</b>)." }
+    ]
+  },
+  {
+    fn: "Ж. Просьба (3)",
+    list: [
+      { star:true, frame:"Could you [V], please?", ex:"Could you send a replacement via express courier, please?", ru:"Не могли бы вы отправить замену экспресс-курьером, пожалуйста?", pos:"(Позиции по Правилу 2: [Модальный глагол первым] <b>Could</b> + [Поз. 1] <b>you</b> + [Поз. 2 Чистый глагол] <b>send</b> + [Поз. 3] <b>a replacement via express courier</b> + <b>, please?</b>)." },
+      { star:false, frame:"Can I [V]?", ex:"Can I take the floor for two minutes?", ru:"Могу я взять слово на две минуты?", pos:"(Позиции: [Модальный глагол первым] <b>Can</b> + [Поз. 1] <b>I</b> + [Поз. 2 + Поз. 3] <b>take the floor for two minutes?</b>)." },
+      { star:false, frame:"Let's [V]. / Why don't we [V]?", ex:"Let's set a time limit of ten minutes.", ru:"Давайте установим регламент в десять минут.", pos:"(Позиции: [Приглашение к действию] <b>Let's</b> + [Чистый глагол] <b>set</b> + [Поз. 3] <b>a time limit of ten minutes</b>)." }
+    ]
+  },
+  {
+    fn: "З. Выкрутиться (3)",
+    list: [
+      { star:false, frame:"How do you say \"[слово]\" in English?", ex:"How do you say \"повестка дня\" in English?", ru:"Как сказать «повестка дня» по-английски?", pos:"(Позиции: [Вопрос] <b>How</b> + [Вспомогательный глагол] <b>do</b> + [Подлежащее] <b>you</b> + [Глагол] <b>say</b> + <b>\"повестка дня\" in English?</b>)." },
+      { star:true, frame:"It's a kind of [X] that [V-s].", ex:"It's a kind of paper sheet that people use in a private vote.", ru:"Это разновидность бумажного листа, которую люди используют при закрытом голосовании.", pos:"(Позиции по Правилу 3: <b>It's a kind of paper sheet</b> + [Фильтр после существительного sheet: строго <b>that</b>, не what!] + <b>people use in a private vote</b>)." },
+      { star:false, frame:"Well, let me think...", ex:"Well, let me think... I think the motion was carried.", ru:"Так, дайте подумать... Я думаю, предложение было принято.", pos:"(Позиции: [Живая пауза без молчания] <b>Well, let me think...</b> + [Переход к рамке мнения] <b>I think the motion was carried</b>)." }
+    ]
+  }
+];
+
+const ALL_DICT_WORDS = [
+  { u:"Unit 11 (стр. 213 #1)", en:"call / hold / run / attend a meeting", ru:"созвать / проводить / вести / присутствовать на собрании", ex:"The director called an urgent meeting, so all staff members attended it.", pos:"(Поз. 1 The director + Поз. 2 V2 called + Поз. 3 an urgent meeting + , so + all staff members attended it)." },
+  { u:"Unit 11 (стр. 213 #2)", en:"staff / staff members", ru:"персонал, штат / сотрудники", ex:"There are twenty staff members in our department.", pos:"(Рамка А-2: There + Поз. 2 are + Поз. 3 twenty staff members + Где: in our department)." },
+  { u:"Unit 11 (стр. 214 #3)", en:"estimate", ru:"оценка, смета; оценивать", ex:"We estimate that the project takes two months.", pos:"(Поз. 1+2 We estimate + скобка факта that + the project takes [V-s] two months)." },
+  { u:"Unit 11 (стр. 214 #4)", en:"have / take the floor", ru:"брать слово, выступать", ex:"Each speaker takes the floor for five minutes.", pos:"(Поз. 1 ед. ч. Each speaker + Поз. 2 V-s takes + Поз. 3 the floor + for five minutes)." },
+  { u:"Unit 11 (стр. 214 #5)", en:"roll call / call the roll", ru:"перекличка / делать перекличку", ex:"First, the secretary calls the roll.", pos:"(Шаг First, + Поз. 1 the secretary + Поз. 2 V-s calls + Поз. 3 the roll)." },
+  { u:"Unit 11 (стр. 214 #6-7)", en:"chairperson / be in charge of", ru:"председатель / отвечать за (руководить)", ex:"The chairperson is in charge of the agenda.", pos:"(Поз. 1 The chairperson + Поз. 2 связка is + Поз. 3 in charge of the agenda)." },
+  { u:"Unit 11 (стр. 214 #8)", en:"assign", ru:"назначать, поручать задачу", ex:"The manager assigns urgent tasks to the team.", pos:"(Поз. 1 The manager + Поз. 2 V-s assigns + Поз. 3 urgent tasks + to the team)." },
+  { u:"Unit 11 (стр. 214-215 #9-12)", en:"open / private / tie vote · ballot · in favour / in opposition", ru:"открытое / закрытое голосование / ничья · бюллетень · за / против", ex:"Ten ballots are in favour, and two are in opposition.", pos:"(Поз. 1 Ten ballots + Поз. 2 связка are + Поз. 3 статус in favour / in opposition)." },
+  { u:"Unit 11 (стр. 215-216 #13-15)", en:"take the count of votes · be carried · check off", ru:"подсчитать голоса · быть принятым · отметить галочкой", ex:"The motion is carried, so we check off all items.", pos:"(Поз. 1 The motion + Поз. 2+3 Passive is carried + , so + we check off all items)." },
+  { u:"Unit 11 (стр. 216 #16-20)", en:"promote · set a time limit · amount to · allocate · put the motion to the vote", ru:"повышать · ставить регламент · составлять сумму · выделять · ставить на голосование", ex:"Let's set a time limit and put the motion to the vote.", pos:"(Рамка Ж-25: Let's + чистые глаголы set a time limit and put the motion to the vote)." },
+  { u:"Unit 4 Диктант (стр. 71-74)", en:"up-to-date · transmit · delete · contain · reply to · forward · store · attach · process · urgent · via", ru:"современный · передавать · удалять · содержать · отвечать · пересылать · хранить · прикреплять · обрабатывать · срочный · через", ex:"Your request is urgent, so we process it and reply via email.", pos:"(Your request is urgent + , so + we process it and reply via email)." },
+  { u:"Units 1, 2, 3, 8 (база речи)", en:"polite · rude · avoid · clarify · observe rules · courteous · refer to · enclose · illegible · goodwill · stay on track", ru:"вежливый · грубый · избегать · прояснять · соблюдать правила · учтивый · ссылаться · вкладывать · неразборчивый · доброе расположение · держаться плана", ex:"Twenty pages were illegible, so we enclosed a clean copy to maintain goodwill.", pos:"(Twenty pages were illegible + , so + we enclosed a clean copy + цель to maintain goodwill)." }
+];
+
+const TOPICS_DATA = [
+  {
+    title: "1. Жалоба: Часть А (Complaint)",
+    lines: [
+      { plain:"With reference to my order No. 512, I regret to report a problem with the parcel that arrived today.", ru:"Ссылаясь на мой заказ № 512, я с сожалением сообщаю о проблеме с посылкой, которая пришла сегодня.", pos:"(Вводная ссылка With reference to my order No. 512, + Поз. 1 I + Поз. 2 regret to report + Поз. 3 a problem with the parcel + фильтр по Правилу 3: that arrived today)." },
+      { plain:"When I opened the box, I found that twenty pages were illegible and the wrong model was enclosed.", ru:"Когда я открыл коробку, я обнаружил, что двадцать страниц были неразборчивыми и была вложена не та модель.", pos:"(When I opened the box, + Поз. 1+2 I found + скобка факта that + основа 1: twenty pages were illegible + and + основа 2: the wrong model was enclosed)." },
+      { plain:"This item is urgent for my project, so the mistake causes serious inconvenience.", ru:"Эта вещь срочно нужна для моего проекта, поэтому ошибка вызывает серьёзные неудобства.", pos:"(Поз. 1 This item + Поз. 2 связка is + Поз. 3 urgent for my project + шарнир , so + Поз. 1 the mistake + Поз. 2 V-s causes + Поз. 3 serious inconvenience)." },
+      { plain:"Could you send a prompt replacement via express courier, please?", ru:"Не могли бы вы отправить быструю замену экспресс-курьером, пожалуйста?", pos:"(Рамка Ж-23 и Правило 2: Could первым + Поз. 1 you + Поз. 2 send + Поз. 3 a prompt replacement via express courier + , please?)." }
+    ]
+  },
+  {
+    title: "2. Жалоба: Часть Б (Reply)",
+    lines: [
+      { plain:"Thank you for your email, and please accept our sincere apologies for the mistake that happened during packing.", ru:"Спасибо за ваше письмо, и, пожалуйста, примите наши искренние извинения за ошибку, которая произошла при упаковке.", pos:"(Thank you for your email, and please accept + Поз. 3 our sincere apologies for the mistake + фильтр по Правилу 3: that happened during packing)." },
+      { plain:"We understand that illegible pages create an awkward situation before your deadline.", ru:"Мы понимаем, что неразборчивые страницы создают затруднительную ситуацию перед вашим дедлайном.", pos:"(Поз. 1+2 We understand + скобка факта that + Поз. 1 illegible pages + Поз. 2 create + Поз. 3 an awkward situation before your deadline)." },
+      { plain:"We have already processed your request, so a new parcel is on its way via express courier.", ru:"Мы уже обработали ваш запрос, поэтому новая посылка уже в пути экспресс-курьером.", pos:"(Поз. 1 We + Поз. 2 have already processed + Поз. 3 your request + , so + Поз. 1 a new parcel + Поз. 2 связка is + Поз. 3 on its way via express courier)." },
+      { plain:"That's why we also enclose a discount voucher to maintain goodwill.", ru:"Вот почему мы также вкладываем скидочный ваучер, чтобы сохранить доброе расположение.", pos:"(Рамка Е-22: That's why + Поз. 1 we + also + Поз. 2 enclose + Поз. 3 a discount voucher + цель to maintain goodwill)." }
+    ]
+  },
+  {
+    title: "3. Business Meetings (стр. 213-221)",
+    lines: [
+      { plain:"The main idea is that a business meeting helps staff members solve problems, so we set a time limit to stay on track.", ru:"Главная идея в том, что собрание помогает сотрудникам решать проблемы, поэтому мы ставим регламент, чтобы не сбиваться с курса.", pos:"(Рамка А-5: The main idea is that + a business meeting helps staff members solve problems + , so + we set a time limit to stay on track)." },
+      { plain:"First, the chairperson is in charge of the agenda, and the secretary calls the roll.", ru:"Сначала председатель отвечает за повестку, а секретарь делает перекличку.", pos:"(Рамка Е-21: First, + the chairperson is in charge of the agenda + , and + the secretary calls the roll)." },
+      { plain:"Then speakers take the floor in a sequential order, and we put urgent motions to the vote.", ru:"Затем выступающие берут слово последовательно, и мы ставим срочные предложения на голосование.", pos:"(Then + speakers take the floor in a sequential order + , and + we put urgent motions to the vote)." },
+      { plain:"Finally, the secretary takes the count of votes, so the motion is carried and all items are checked off.", ru:"Наконец, секретарь считает голоса, поэтому предложение принято и все пункты отмечены галочкой.", pos:"(Finally, + the secretary takes the count of votes + , so + the motion is carried and all items are checked off)." }
+    ]
+  },
+  {
+    title: "4. Smileys & Netiquette",
+    lines: [
+      { plain:"An emoticon is a kind of text symbol that shows facial expressions when you tilt your head to the left.", ru:"Эмотикон - это разновидность текстового символа, которая показывает мимику, когда наклоняешь голову влево.", pos:"(Поз. 1 An emoticon + Рамка З-27 is a kind of text symbol + фильтр по Правилу 3: that shows facial expressions...)." },
+      { plain:"The problem is that short emails do not contain voice tone, so neutral words can sound rude.", ru:"Проблема в том, что короткие письма не содержат тона голоса, поэтому нейтральные слова могут звучать грубо.", pos:"(Рамка Г-15: The problem is that + short emails do not contain voice tone + , so + neutral words can sound rude)." },
+      { plain:"I think smileys are not acceptable in formal business letters, because there we observe rules and use courteous phrases.", ru:"Я думаю, смайлики неприемлемы в официальных деловых письмах, потому что там мы соблюдаем правила и используем вежливые обороты.", pos:"(Рамка Г-13: I think smileys are not acceptable in formal business letters, because + there we observe rules and use courteous phrases)." }
+    ]
+  }
+];
+
+const DRILLS = [
+  {
+    ru: "1. Скажи коллеге, что ты сейчас работаешь над письмом-жалобой, и на столе лежит посылка.",
+    hints: "Рамки *: I'm working on [X] · There is [X] on the desk (letter of complaint, parcel)",
+    target: "I'm working on a letter of complaint, and there is a parcel on the desk.",
+    pos: "(Основа 1: I'm working on a letter of complaint + and + Основа 2: there is [ед. ч.] a parcel on the desk)."
+  },
+  {
+    ru: "2. Спроси партнёра, получил ли он твоё срочное письмо, и что он думает о повестке.",
+    hints: "Рамки * (Правило 2 - вспомогательный глагол первым!): Did you [V]? · What do you think about [X]?",
+    target: "Did you receive my urgent email, and what do you think about the agenda?",
+    pos: "(Вопрос 1: Did + you + чистый глагол receive + my urgent email; Вопрос 2: what + do + you + think + about the agenda?)."
+  },
+  {
+    ru: "3. Вежливо попроси собеседника повторить фразу и спроси, что он имеет в виду под закрытым голосованием.",
+    hints: "Рамки *: Sorry, could you say that again? · What do you mean by [X]? (a private vote)",
+    target: "Sorry, could you say that again? What do you mean by a private vote?",
+    pos: "(Рамка В-10: Sorry, could you say that again? + Рамка В-11: What + do + you + mean + by a private vote?)."
+  },
+  {
+    ru: "4. Вырази мнение: ты думаешь, смайлики неприемлемы здесь, потому что это официальное письмо.",
+    hints: "Рамка * (Правило 1 - связки are и is!): I think [Y], because [Z]. (acceptable, formal letter)",
+    target: "I think smileys are not acceptable here, because this is a formal letter.",
+    pos: "(I think + Поз. 1 smileys + Поз. 2 are not + Поз. 3 acceptable here + , because + Поз. 1 this + Поз. 2 is + Поз. 3 a formal letter)."
+  },
+  {
+    ru: "5. Мягко возрази: ты понимаешь мысль коллеги, но короткие письма не содержат тона голоса.",
+    hints: "Рамка *: I see your point, but [Y]. (short emails, do not contain, voice tone)",
+    target: "I see your point, but short emails do not contain voice tone.",
+    pos: "(Рамка Д-17: I see your point, but + Поз. 1 short emails + Поз. 2 do not contain + Поз. 3 voice tone)."
+  },
+  {
+    ru: "6. Вежливо попроси менеджера отправить быструю замену через курьера.",
+    hints: "Рамка * (Правило 2): Could you [V], please? (send a prompt replacement via courier)",
+    target: "Could you send a prompt replacement via courier, please?",
+    pos: "(Рамка Ж-23: Could + Поз. 1 you + Поз. 2 send + Поз. 3 a prompt replacement via courier + , please?)."
+  },
+  {
+    ru: "7. Ты забыл слово «бюллетень» (ballot). Объясни его через рамку: это разновидность листа бумаги, которую люди используют при голосовании.",
+    hints: "Рамка * (Правило 3 - строго that, не what!): It's a kind of [X] that [Y]. (paper sheet, people use in a vote)",
+    target: "It's a kind of paper sheet that people use in a vote.",
+    pos: "(Рамка З-27: It's a kind of paper sheet + фильтр предмета that + people use in a vote)."
+  },
+  {
+    ru: "8. Скажи: председатель отвечает за собрание, поэтому он устанавливает регламент в десять минут.",
+    hints: "Слова стр. 214-216 + связка so: chairperson · is in charge of · so · sets a time limit of ten minutes",
+    target: "The chairperson is in charge of the meeting, so he sets a time limit of ten minutes.",
+    pos: "(Поз. 1 The chairperson + Поз. 2 is + Поз. 3 in charge of the meeting + , so + Поз. 1 he + Поз. 2 V-s sets + Поз. 3 a time limit of ten minutes)."
+  }
+];
+
+let curTab = 0, fnIdx = 0, wordIdx = 0, topicIdx = 0, drillIdx = 0;
+let xp = 0, streak = 0;
+try {
+  const st = JSON.parse(localStorage.getItem('cd_epf_v28') || '{}');
+  if (st.xp) xp = st.xp;
+  if (st.streak) streak = st.streak;
+} catch(e){}
+
+function syncScore(){
+  document.getElementById('xp-pill').textContent = `Серия: ${streak} · ${xp} XP`;
+  try { localStorage.setItem('cd_epf_v28', JSON.stringify({xp, streak})); } catch(e){}
+}
+
+const cv = document.getElementById('fx'), cx = cv.getContext('2d');
+let pts = [];
+function resize(){ cv.width = window.innerWidth; cv.height = window.innerHeight; }
+window.addEventListener('resize', resize); resize();
+
+function reward(cardId, add){
+  xp += add; streak++; syncScore();
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      const ac = new AC();
+      [523.25, 659.25, 783.99].forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.05, ac.currentTime + i*0.06);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + i*0.06 + 0.3);
+        o.connect(g); g.connect(ac.destination);
+        o.start(ac.currentTime + i*0.06); o.stop(ac.currentTime + i*0.06 + 0.32);
+      });
+    }
+  } catch(e){}
+  const el = document.getElementById(cardId);
+  if (el) { el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 800); }
+  const cols = ['#10B981','#818CF8','#F59E0B','#38BDF8'];
+  for(let i=0;i<32;i++){
+    const a = (Math.PI*2*i)/32, s = 3 + Math.random()*5;
+    pts.push({x:cv.width/2, y:cv.height*0.42, vx:Math.cos(a)*s, vy:Math.sin(a)*s-2, r:3+Math.random()*3, c:cols[i%4], a:1});
+  }
+  if (pts.length <= 32) requestAnimationFrame(stepPts);
+}
+function stepPts(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  pts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=0.15; p.a-=0.025; if(p.a>0){cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fill();} });
+  cx.globalAlpha=1; pts = pts.filter(p=>p.a>0);
+  if (pts.length>0) requestAnimationFrame(stepPts);
+}
+
+function speak(txt){
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'en-US'; u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  } catch(e){}
+}
+
+function toggleTheme(){ document.documentElement.classList.toggle('light'); }
+
+function exportProgress(){
+  const blob = new Blob([JSON.stringify({xp, streak, date: new Date().toISOString()}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'english_28_frames_progress.json';
+  a.click();
+}
+
+function showTab(t){
+  curTab = t;
+  [0,1,2,3].forEach(i=>{
+    document.getElementById('tab'+i).style.display = i===t ? 'block' : 'none';
+    document.getElementById('b'+i).classList.toggle('active', i===t);
+  });
+  if(t===0) renderFrames();
+  if(t===1) renderWords();
+  if(t===2) renderTopics();
+  if(t===3) renderDrill();
+}
+
+function renderFrames(){
+  document.getElementById('fn-buttons').innerHTML = FRAMES_8.map((g, i)=>`
+    <button class="btn ${i===fnIdx?'active':''}" onclick="fnIdx=${i};renderFrames()">${g.fn}</button>
+  `).join('');
+  const g = FRAMES_8[fnIdx];
+  document.getElementById('frames-list').innerHTML = g.list.map((it, idx)=>`
+    <div class="card" id="fc-${idx}">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+        <div style="font-size:20px;font-weight:800;color:var(--acc);">${it.frame}</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          ${it.star ? `<span class="star-badge">* Приоритет 1</span>` : ``}
+          <button class="btn" onclick="speak('${it.ex.replace(/'/g,"\\'")}')">Озвучить</button>
+          <button class="btn" onclick="reward('fc-${idx}', 20)">Отработал (+20 XP)</button>
+        </div>
+      </div>
+      <div class="sent-en">${it.ex}</div>
+      <div class="sent-ru">${it.ru}</div>
+      <div class="pos-note">${it.pos}</div>
+    </div>
+  `).join('');
+}
+
+function renderWords(){
+  const w = ALL_DICT_WORDS[wordIdx];
+  document.getElementById('unit-filter').innerHTML = `<span class="pill">Карточка ${wordIdx+1} из ${ALL_DICT_WORDS.length} · ${w.u}</span>`;
+  document.getElementById('word-card').innerHTML = `
+    <div style="font-size:16px;color:var(--t3);">Значение в учебнике:</div>
+    <div style="font-size:23px;font-weight:800;margin:4px 0 10px;">${w.ru}</div>
+    <div style="font-size:23px;font-weight:800;color:var(--emerald);margin-bottom:14px;">${w.en}</div>
+    <div style="padding:16px;border-radius:14px;background:var(--g0);border:1px solid var(--border);margin-bottom:14px;">
+      <div style="font-size:20px;font-weight:700;margin-bottom:8px;">${w.ex}</div>
+      <div class="pos-note">${w.pos}</div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn" onclick="wordIdx=(wordIdx+${ALL_DICT_WORDS.length}-1)%${ALL_DICT_WORDS.length};renderWords()">Назад</button>
+      <button class="btn" onclick="speak('${w.ex.replace(/'/g,"\\'")}')">Озвучить</button>
+      <button class="cta" onclick="reward('word-card',20);wordIdx=(wordIdx+1)%${ALL_DICT_WORDS.length};renderWords()">Запомнил -> Далее (+20 XP)</button>
+    </div>
+  `;
+}
+
+function renderTopics(){
+  document.getElementById('topic-buttons').innerHTML = TOPICS_DATA.map((t,i)=>`
+    <button class="btn ${i===topicIdx?'active':''}" onclick="topicIdx=${i};renderTopics()">${t.title}</button>
+  `).join('');
+  const tp = TOPICS_DATA[topicIdx];
+  document.getElementById('topic-list').innerHTML = tp.lines.map(it=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+        <div class="sent-en">${it.plain}</div>
+        <button class="btn" onclick="speak('${it.plain.replace(/'/g,"\\'")}')">Озвучить</button>
+      </div>
+      <div class="sent-ru">${it.ru}</div>
+      <div class="pos-note">${it.pos}</div>
+    </div>
+  `).join('');
+}
+
+function renderDrill(){
+  const d = DRILLS[drillIdx];
+  document.getElementById('dr-idx').textContent = `${drillIdx+1} / ${DRILLS.length}`;
+  document.getElementById('dr-ru').textContent = d.ru;
+  document.getElementById('dr-hints').textContent = d.hints;
+  document.getElementById('dr-in').value = '';
+  document.getElementById('dr-out').style.display = 'none';
+}
+
+function checkDrill(){
+  const d = DRILLS[drillIdx];
+  const val = (document.getElementById('dr-in').value || '').trim();
+  const warnings = [];
+  if (val) {
+    if (/\b(thing|sheet|parcel|letter|symbol|person)\s+what\b/i.test(val)) {
+      warnings.push("Нарушено Правило 3: после существительного ставится that / which / who, а не what.");
+    }
+    if (/\?/.test(val) && /^(you\s+(received|think|mean|can|could))/i.test(val)) {
+      warnings.push("Нарушено Правило 2: в вопросе вспомогательный глагол (Did / Do / Could) обязан стоять перед you.");
+    }
+    if (!/\b(am|'m|is|'s|are|was|were|do|does|did|could|can|think|see|sets|use|receive|send)\b/i.test(val)) {
+      warnings.push("Проверь Правило 1: в предложении не видно глагольного ядра на Позиции 2.");
+    }
+  }
+  const out = document.getElementById('dr-out');
+  out.style.display = 'block';
+  out.innerHTML = `
+    <div style="padding:16px;border-radius:14px;background:var(--g0);border:1.5px solid var(--emerald);">
+      ${warnings.length ? `<div style="color:var(--rose);font-weight:700;margin-bottom:10px;">Диагностика: ${warnings.join(' ')}</div>` : ``}
+      <div style="font-size:15px;color:var(--emerald);font-weight:800;margin-bottom:4px;">ЭТАЛОННАЯ ФРАЗА НА РАМКЕ:</div>
+      <div style="font-size:21px;font-weight:800;margin-bottom:8px;">${d.target}</div>
+      <div class="pos-note">${d.pos}</div>
+    </div>
+  `;
+  speak(d.target);
+  reward('drill-card', 35);
+}
+function nextDrill(){ drillIdx=(drillIdx+1)%DRILLS.length; renderDrill(); }
+function prevDrill(){ drillIdx=(drillIdx+DRILLS.length-1)%DRILLS.length; renderDrill(); }
+
+syncScore();
+renderFrames();
+</script>
+</body>
+</html>
